@@ -1,0 +1,10 @@
+{
+  "name": "Routine & Therapy RPG",
+  "short_name": "Routine RPG",
+  "description": "Rutinas diarias gamificadas y seguimiento privado con psicóloga",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "orientation": "portrait"
+}

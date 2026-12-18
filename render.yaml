@@ -1,0 +1,51 @@
+databases:
+  - name: routine-rpg-db
+    databaseName: routine_rpg_db
+    user: routine_user
+    plan: free
+
+services:
+  - type: web
+    name: routine-rpg-app
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "8090"
+      - key: TZ
+        value: America/Mexico_City
+      - key: DB_SSL
+        value: "true"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: routine-rpg-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 24h
+      - key: UPLOADS_DIR
+        value: /app/uploads
+      - key: MAX_STORAGE_GB
+        value: "3"
+      - key: MAX_PATIENTS
+        value: "3"
+      - key: PATIENT_ACCOUNTS
+        sync: false
+      - key: PSYCHOLOGIST_USER
+        value: psicologa
+      - key: PSYCHOLOGIST_PASS
+        sync: false
+      - key: PSYCHOLOGIST_NAME
+        value: Dra. Psicóloga
+      - key: VAPID_SUBJECT
+        value: mailto:routine-rpg@devlab.local
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
